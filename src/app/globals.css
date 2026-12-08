@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Core shadcn/ui semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Tripwise Editorial Travel extended tokens */
+  --color-warm-off-white: var(--warm-off-white);
+  --color-pure-white: var(--pure-white);
+  --color-deep-charcoal: var(--deep-charcoal);
+  --color-muted-grey: var(--muted-grey);
+  --color-forest-green: var(--forest-green);
+  --color-soft-sage: var(--soft-sage);
+  --color-warm-amber: var(--warm-amber);
+  --color-light-neutral-grey: var(--light-neutral-grey);
+
+  --color-on-primary: var(--primary-foreground);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-on-secondary: var(--secondary-foreground);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-surface: var(--background);
+  --color-surface-container-lowest: var(--card);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-on-surface: var(--foreground);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--muted-grey);
+  --color-outline-variant: var(--border);
+
+  --color-success: var(--forest-green);
+  --color-on-success: var(--pure-white);
+  --color-warning: var(--warning);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
+  --color-error: var(--destructive);
+  --color-on-error: var(--pure-white);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+
+  /* Typography */
+  --font-sans: var(--font-commissioner), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-commissioner), ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-crimson-pro), Georgia, serif;
+  --font-display: var(--font-crimson-pro), Georgia, serif;
+  --font-mono: var(--font-source-code-pro), ui-monospace, monospace;
+
+  /* Radii */
+  --radius-sm: var(--radius-sm-token);
+  --radius-md: var(--radius-md-token);
+  --radius-lg: var(--radius-lg-token);
+  --radius-xl: var(--radius-xl-token);
+}
+
+:root {
+  /* Tripwise Brand Palette */
+  --warm-off-white: #F8F7F2;
+  --pure-white: #FFFFFF;
+  --deep-charcoal: #202923;
+  --muted-grey: #777E78;
+  --forest-green: #267052;
+  --soft-sage: #DCE9DF;
+  --warm-amber: #E8A45B;
+  --light-neutral-grey: #E7E8E3;
+
+  /* Semantic Surface & Text Tokens */
+  --background: #F8F7F2;
+  --foreground: #202923;
+  --card: #FFFFFF;
+  --card-foreground: #202923;
+  --popover: #FFFFFF;
+  --popover-foreground: #202923;
+
+  --primary: #267052;
+  --primary-foreground: #FFFFFF;
+  --primary-container: #DCE9DF;
+  --on-primary-container: #003825;
+
+  --secondary: #E8A45B;
+  --secondary-foreground: #2C1600;
+  --secondary-container: #FFEEE0;
+  --on-secondary-container: #492900;
+
+  --muted: #ECEBE4;
+  --muted-foreground: #59605A;
+  --accent: #DCE9DF;
+  --accent-foreground: #003825;
+
+  --surface-container-low: #F3F2EC;
+  --surface-container: #ECEBE4;
+  --on-surface-variant: #59605A;
+
+  --destructive: #BA1A1A;
+  --error-container: #FFDAD6;
+  --on-error-container: #410002;
+  --warning: #A46A27;
+  --warning-container: #FFEEE0;
+  --on-warning-container: #492900;
+
+  --border: #E7E8E3;
+  --input: #E7E8E3;
+  --ring: #267052;
+
+  /* Spacing & Radii */
+  --radius: 0.5rem;
+  --radius-sm-token: 4px;
+  --radius-md-token: 12px;
+  --radius-lg-token: 16px;
+  --radius-xl-token: 20px;
+
+  --space-gutter-xs: 4px;
+  --space-gutter-sm: 8px;
+  --space-gutter-md: 16px;
+  --space-gutter-lg: 24px;
+  --space-gutter-xl: 32px;
+  --space-section: 48px;
+  --space-page-margin: 24px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}

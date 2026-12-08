@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tripwise — Your next adventure, thoughtfully planned</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F8F7F2',
+        'pure-white': '#FFFFFF',
+        'deep-charcoal': '#202923',
+        'muted-grey': '#777E78',
+        'forest-green': '#267052',
+        'soft-sage': '#DCE9DF',
+        'warm-amber': '#E8A45B',
+        'light-neutral-grey': '#E7E8E3',
+        'primary': '#267052',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE9DF',
+        'on-primary-container': '#003825',
+        'secondary': '#E8A45B',
+        'on-secondary': '#2C1600',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#492900',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2EC',
+        'surface-container': '#ECEBE4',
+        'on-surface': '#202923',
+        'on-surface-variant': '#59605A',
+        'outline': '#777E78',
+        'outline-variant': '#E7E8E3',
+        'success': '#267052',
+        'on-success': '#FFFFFF',
+        'warning': '#A46A27',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEE0',
+        'on-warning-container': '#492900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'stagger-step': '45ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'stagger-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'stagger-step': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Crimson+Pro:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="w-full border-b border-outline-variant bg-surface">
+    <div class="max-w-[1240px] mx-auto px-12 h-18 py-4 flex items-center justify-between gap-8">
+      <a href="#top" class="flex items-center gap-2.5 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-primary shrink-0">
+          <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.75"></circle>
+          <path d="M14 6.5L17.2 14L14 21.5L10.8 14L14 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">Tripwise</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-8">
+        <a href="#explore" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Explore</a>
+        <a href="#how-it-works" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">How it works</a>
+        <a href="#about" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+        <a href="#planner-form" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change font-body text-label-lg">
+          Plan a trip
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Hero & Trip Planner -->
+  <main id="top" class="flex-1 w-full max-w-[1240px] mx-auto px-12 py-12">
+    <div class="grid grid-cols-12 gap-12 items-start">
+
+      <!-- Left Column: Editorial Hero & Supporting Visual (5 cols) -->
+      <div class="col-span-5 flex flex-col gap-6 pt-2">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">AI-powered travel planning</span>
+        </div>
+
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">
+          Your next adventure, thoughtfully planned.
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+          Tell us where you want to go, what you love, and your budget. We&#39;ll turn it into a personalised travel experience.
+        </p>
+
+        <figure class="mt-2 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYp_sst-f_8kCx2EGCHNDQnNoSKe4QTceGFu47z7zPHTMyeulfpdNybmJjxvprlIlQ3_D8-t7bYT8KkKmBfZmqUygJ0NH79j0hKdqxyeYyfwK8x8yHWpzYrKTX-b4IR6YtQgbmF8KKr6fJgSOp8EgAjJzQ2qBHkRYO5iIWt_HOBNFMHmJ7Gl3xTtIBWV6IDlCP9buHuA5iObrp5CT5Q6ieawXYRZ2YaphISr_Vqr9N50T4QwYxrNNSFMN-6Cd79w" alt="Misty pine valley and Himalayan peaks near Manali in soft morning light" class="w-full h-64 object-cover">
+          <figcaption class="px-4 py-3 flex items-center justify-between border-t border-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sample itinerary: Delhi → Manali · 5 days</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-primary tabular-nums">₹42,500 est.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Calm Trust Highlights -->
+        <div class="grid grid-cols-1 gap-3 pt-2">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">route</span>
+            <div>
+              <p data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Day-by-day structure</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Morning, afternoon, and evening pacing tailored to your energy.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">account_balance_wallet</span>
+            <div>
+              <p data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Transparent cost estimates</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Clear category budgets with public sources cited alongside.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Primary Trip Planning Form Card (7 cols) -->
+      <section id="planner-form" aria-labelledby="form-heading" class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-8 shadow-sm">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-5 mb-6">
+          <div>
+            <h2 id="form-heading" data-design-text-token="headline-sm" class="font-body text-headline-sm text-on-surface">Plan your itinerary</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Complete the details below to generate a tailored guide.</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Takes ~20 seconds</span>
+        </div>
+
+        <form class="flex flex-col gap-8" onsubmit="return false;">
+
+          <!-- Section A: Your journey -->
+          <fieldset class="flex flex-col gap-4">
+            <legend data-design-text-token="title-md" class="font-body text-title-md text-on-surface mb-1">A. Your journey</legend>
+
+            <div class="grid grid-cols-2 gap-4">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Departure location</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none">my_location</span>
+                  <input type="text" value="Delhi, India" placeholder="Delhi, India" class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Destination</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary absolute left-3.5 pointer-events-none">location_on</span>
+                  <input type="text" value="Manali, Himachal Pradesh" placeholder="Manali, Himachal Pradesh" class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+              </label>
+            </div>
+
+            <!-- Travel dates segmented selector -->
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Travel dates</span>
+                <div role="tablist" aria-label="Date selection mode" class="inline-flex p-1 rounded bg-surface-container-low border border-outline-variant">
+                  <button type="button" role="tab" aria-selected="true" id="tab-exact" onclick="setDateMode(&#39;exact&#39;)" class="px-3 py-1 rounded-sm bg-surface-container-lowest text-on-surface shadow-sm font-body text-label-md transition-colors duration-state-change cursor-pointer">
+                    Exact dates
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" id="tab-duration" onclick="setDateMode(&#39;duration&#39;)" class="px-3 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change cursor-pointer">
+                    Trip duration
+                  </button>
+                </div>
+              </div>
+
+              <div id="exact-dates-panel" class="grid grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Start date</span>
+                  <input type="date" value="2027-01-15" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none tabular-nums">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">End date</span>
+                  <input type="date" value="2027-01-19" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none tabular-nums">
+                </label>
+              </div>
+
+              <div id="duration-panel" class="hidden">
+                <label class="flex flex-col gap-1.5 max-w-xs">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Number of days</span>
+                  <input type="number" min="1" max="30" value="5" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none tabular-nums">
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section B: Budget and travellers -->
+          <fieldset class="flex flex-col gap-4 pt-6 border-t border-outline-variant">
+            <legend data-design-text-token="title-md" class="font-body text-title-md text-on-surface mb-1">B. Budget and travellers</legend>
+
+            <div class="grid grid-cols-12 gap-4 items-start">
+              <div class="col-span-7 flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Total budget</span>
+                <div class="flex rounded border border-outline-variant bg-surface-container-lowest overflow-hidden focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+                  <select aria-label="Currency" class="border-0 border-r border-outline-variant bg-surface-container-low px-3 py-2.5 text-body-md font-medium text-on-surface focus:ring-0">
+                    <option value="INR" selected>INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                  </select>
+                  <input type="number" value="45000" placeholder="45000" class="w-full border-0 bg-transparent px-3.5 py-2.5 text-body-md text-on-surface focus:ring-0 tabular-nums">
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Total budget for the entire group, including stays and travel.</span>
+              </div>
+
+              <div class="col-span-5 flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Travellers</span>
+                <div class="flex items-center justify-between rounded border border-outline-variant bg-surface-container-lowest px-2 py-1.5">
+                  <button type="button" aria-label="Decrease travellers" onclick="updateTravellers(-1)" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="traveller-count" data-design-text-token="title-md" class="font-body text-title-md text-on-surface tabular-nums">2 travellers</span>
+                  <button type="button" aria-label="Increase travellers" onclick="updateTravellers(1)" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section C: Interests -->
+          <fieldset class="flex flex-col gap-3 pt-6 border-t border-outline-variant">
+            <legend data-design-text-token="title-md" class="font-body text-title-md text-on-surface mb-1">C. Interests</legend>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Select everything that excites you for this trip.</p>
+
+            <div class="flex flex-wrap gap-2.5 pt-1" id="interests-grid">
+              <button type="button" aria-pressed="true" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-primary text-on-primary border border-primary transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restaurant</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Food &amp; Cuisine</span>
+              </button>
+              <button type="button" aria-pressed="false" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary/60 hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">hiking</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Adventure</span>
+              </button>
+              <button type="button" aria-pressed="true" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-primary text-on-primary border border-primary transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Culture &amp; Heritage</span>
+              </button>
+              <button type="button" aria-pressed="true" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-primary text-on-primary border border-primary transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forest</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Nature</span>
+              </button>
+              <button type="button" aria-pressed="false" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary/60 hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Shopping</span>
+              </button>
+              <button type="button" aria-pressed="false" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary/60 hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">nightlife</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Nightlife</span>
+              </button>
+              <button type="button" aria-pressed="false" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary/60 hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">spa</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Relaxation</span>
+              </button>
+              <button type="button" aria-pressed="false" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary/60 hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">history_edu</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">History</span>
+              </button>
+              <button type="button" aria-pressed="false" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary/60 hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">family_restroom</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Family Activities</span>
+              </button>
+              <button type="button" aria-pressed="false" onclick="toggleChip(this)" class="interest-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary/60 hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Photography</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Section D: Preferences -->
+          <fieldset class="flex flex-col gap-5 pt-6 border-t border-outline-variant">
+            <legend data-design-text-token="title-md" class="font-body text-title-md text-on-surface mb-1">D. Preferences</legend>
+
+            <div class="grid grid-cols-2 gap-6">
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Travel pace</span>
+                <div class="grid grid-cols-3 p-1 rounded bg-surface-container-low border border-outline-variant">
+                  <button type="button" onclick="selectGroup(this, &#39;pace&#39;)" class="pace-btn py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change cursor-pointer">Relaxed</button>
+                  <button type="button" onclick="selectGroup(this, &#39;pace&#39;)" class="pace-btn py-2 rounded-sm bg-surface-container-lowest text-on-surface shadow-sm font-body text-label-md transition-colors duration-state-change cursor-pointer">Balanced</button>
+                  <button type="button" onclick="selectGroup(this, &#39;pace&#39;)" class="pace-btn py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change cursor-pointer">Packed</button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Accommodation</span>
+                <div class="grid grid-cols-4 p-1 rounded bg-surface-container-low border border-outline-variant">
+                  <button type="button" onclick="selectGroup(this, &#39;accom&#39;)" class="accom-btn py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change cursor-pointer">Budget</button>
+                  <button type="button" onclick="selectGroup(this, &#39;accom&#39;)" class="accom-btn py-2 rounded-sm bg-surface-container-lowest text-on-surface shadow-sm font-body text-label-md transition-colors duration-state-change cursor-pointer">Mid-range</button>
+                  <button type="button" onclick="selectGroup(this, &#39;accom&#39;)" class="accom-btn py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change cursor-pointer">Premium</button>
+                  <button type="button" onclick="selectGroup(this, &#39;accom&#39;)" class="accom-btn py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change cursor-pointer">Flexible</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Additional notes <span class="text-on-surface-variant font-normal">(optional)</span></span>
+              <textarea rows="3" placeholder="Anything else we should know about your trip?" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none"></textarea>
+            </label>
+          </fieldset>
+
+          <!-- Primary CTA -->
+          <div class="flex flex-col items-center gap-3 pt-2">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-primary text-on-primary hover:bg-primary/90 active:scale-[0.99] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Create My Trip Plan →</span>
+            </button>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+              Personalised recommendations · Budget breakdown · Useful travel sources
+            </p>
+          </div>
+
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="w-full border-t border-outline-variant bg-surface mt-auto">
+    <div class="max-w-[1240px] mx-auto px-12 py-6 flex items-center justify-between text-body-sm text-on-surface-variant">
+      <span>Tripwise · Editorial AI Travel Planner</span>
+      <span>Illustrative estimates · Always verify bookings directly</span>
+    </div>
+  </footer>
+
+  <script>
+    let travellerCount = 2;
+    function updateTravellers(delta) {
+      travellerCount = Math.max(1, Math.min(16, travellerCount + delta));
+      document.getElementById('traveller-count').textContent = travellerCount + (travellerCount === 1 ? ' traveller' : ' travellers');
+    }
+    function setDateMode(mode) {
+      const exactPanel = document.getElementById('exact-dates-panel');
+      const durPanel = document.getElementById('duration-panel');
+      const tabExact = document.getElementById('tab-exact');
+      const tabDur = document.getElementById('tab-duration');
+      if (mode === 'exact') {
+        exactPanel.classList.remove('hidden');
+        durPanel.classList.add('hidden');
+        tabExact.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        tabExact.classList.remove('text-on-surface-variant');
+        tabDur.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        tabDur.classList.add('text-on-surface-variant');
+      } else {
+        exactPanel.classList.add('hidden');
+        durPanel.classList.remove('hidden');
+        tabDur.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        tabDur.classList.remove('text-on-surface-variant');
+        tabExact.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        tabExact.classList.add('text-on-surface-variant');
+      }
+    }
+    function toggleChip(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (!pressed) {
+        btn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border-outline-variant', 'hover:border-primary/60', 'hover:bg-surface-container-low');
+        btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+        if (icon) icon.classList.remove('text-on-surface-variant');
+      } else {
+        btn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border-outline-variant', 'hover:border-primary/60', 'hover:bg-surface-container-low');
+        btn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        if (icon) icon.classList.add('text-on-surface-variant');
+      }
+    }
+    function selectGroup(btn, group) {
+      document.querySelectorAll('.' + group + '-btn').forEach(b => {
+        b.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+      btn.classList.remove('text-on-surface-variant');
+    }
+  </script>
+
+
+</body></html>

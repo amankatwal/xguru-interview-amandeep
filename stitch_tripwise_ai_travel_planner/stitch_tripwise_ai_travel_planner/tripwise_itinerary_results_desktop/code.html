@@ -1,0 +1,681 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tripwise — Your Jaipur getaway</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F8F7F2',
+        'pure-white': '#FFFFFF',
+        'deep-charcoal': '#202923',
+        'muted-grey': '#777E78',
+        'forest-green': '#267052',
+        'soft-sage': '#DCE9DF',
+        'warm-amber': '#E8A45B',
+        'light-neutral-grey': '#E7E8E3',
+        'primary': '#267052',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE9DF',
+        'on-primary-container': '#003825',
+        'secondary': '#E8A45B',
+        'on-secondary': '#2C1600',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#492900',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2EC',
+        'surface-container': '#ECEBE4',
+        'on-surface': '#202923',
+        'on-surface-variant': '#59605A',
+        'outline': '#777E78',
+        'outline-variant': '#E7E8E3',
+        'success': '#267052',
+        'on-success': '#FFFFFF',
+        'warning': '#A46A27',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEE0',
+        'on-warning-container': '#492900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'stagger-step': '45ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'stagger-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'stagger-step': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Crimson+Pro:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation (Same Shell) -->
+  <header class="w-full border-b border-outline-variant bg-surface">
+    <div class="max-w-[1240px] mx-auto px-12 py-4 flex items-center justify-between gap-8">
+      <a href="#top" class="flex items-center gap-2.5 text-on-surface">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-primary shrink-0">
+          <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.75"></circle>
+          <path d="M14 6.5L17.2 14L14 21.5L10.8 14L14 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">Tripwise</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-8">
+        <a href="#explore" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Explore</a>
+        <a href="#how-it-works" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">How it works</a>
+        <a href="#about" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+        <a href="#plan" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change font-body text-label-lg">
+          Plan a trip
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1240px] mx-auto px-12 py-10 flex flex-col gap-10">
+
+    <!-- A. Trip Overview Header -->
+    <section aria-labelledby="trip-title" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+      <div class="grid grid-cols-12 items-stretch">
+        <div class="col-span-7 p-8 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-body-sm text-on-surface-variant tabular-nums">
+              <span class="font-medium text-primary">Delhi → Jaipur</span>
+              <span aria-hidden="true">·</span>
+              <span>15 Jan – 18 Jan 2027</span>
+              <span aria-hidden="true">·</span>
+              <span>4 Days · 2 Travellers</span>
+            </div>
+            <h1 id="trip-title" data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">
+              Your Jaipur getaway
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+              A balanced 4-day heritage and culinary route through the Pink City, pairing quiet morning fort visits with courtyard dining and artisan bazaars.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-outline-variant">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">account_balance</span>
+                Culture &amp; Heritage
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">restaurant</span>
+                Food &amp; Cuisine
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">photo_camera</span>
+                Photography
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low font-body text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                Edit Trip
+              </button>
+              <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded text-primary hover:bg-primary-container/50 font-body text-label-lg cursor-pointer">
+                Plan Another Trip
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-5 border-l border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnWY1BjSl0Z3u_vyy26LldJs6-G4w2sC9XT98tc82KiN4ZR4y0UamYVvcfUherODUJ7dbT_hMF7N01DL4TicwwS7QUZqZSIPMh7dnj2VtczicbiU8gCwjm1e-GV97BmFFgnn_L3RX2PxqoLOyXfh1A6QeQ2jacDAQ514Zk7wKXqs5Fg5Aa5jVyyfl7z3QVreWb_vCMI3_JJZ-nn4pHywHv4Oob9bR07BGSHHGrkk_FJJ9aEEasCHmw27ByXwbDsUc" alt="Sunlit sandstone arches in a quiet Jaipur courtyard" class="w-full h-full min-h-[260px] object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- B. Budget Overview -->
+    <section aria-labelledby="budget-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-8 flex flex-col gap-6">
+      <div class="flex items-start justify-between gap-6">
+        <div>
+          <h2 id="budget-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Budget overview</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Estimated for 2 travellers across 4 days. Estimates are not confirmed booking prices.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">calculate</span>
+          Estimate
+        </span>
+      </div>
+
+      <!-- Top 3 Budget Figures -->
+      <div class="grid grid-cols-3 gap-6">
+        <div class="p-4 rounded bg-surface-container-low border border-outline-variant">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Total budget</span>
+          <p class="font-body text-headline-sm text-on-surface tabular-nums mt-1">₹45,000</p>
+        </div>
+        <div class="p-4 rounded bg-surface-container-low border border-outline-variant">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Estimated total cost</span>
+          <p class="font-body text-headline-sm text-primary tabular-nums mt-1">₹41,200</p>
+        </div>
+        <div class="p-4 rounded bg-primary-container/50 border border-primary/20">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-primary-container">Remaining buffer</span>
+          <p class="font-body text-headline-sm text-on-primary-container tabular-nums mt-1">₹3,800</p>
+        </div>
+      </div>
+
+      <!-- Budget Utilisation Bar -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between text-label-md">
+          <span class="text-on-surface font-medium">Budget utilisation</span>
+          <span class="text-on-surface-variant tabular-nums">91.6% of ₹45,000</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden flex">
+          <div style="width: 37.3%" class="bg-primary" title="Accommodation"></div>
+          <div style="width: 18.7%" class="bg-primary/70" title="Transportation"></div>
+          <div style="width: 16.9%" class="bg-secondary" title="Food"></div>
+          <div style="width: 12.0%" class="bg-primary/40" title="Activities"></div>
+          <div style="width: 6.7%" class="bg-outline" title="Miscellaneous"></div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown Cards -->
+      <div class="grid grid-cols-5 gap-3">
+        <div class="p-3.5 rounded border border-outline-variant bg-surface-container-lowest">
+          <div class="flex items-center gap-1.5 text-label-md text-on-surface-variant">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary/70 shrink-0"></span>
+            <span>Transportation</span>
+          </div>
+          <p class="font-body text-title-md text-on-surface tabular-nums mt-1">₹8,400</p>
+        </div>
+        <div class="p-3.5 rounded border border-outline-variant bg-surface-container-lowest">
+          <div class="flex items-center gap-1.5 text-label-md text-on-surface-variant">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+            <span>Accommodation</span>
+          </div>
+          <p class="font-body text-title-md text-on-surface tabular-nums mt-1">₹16,800</p>
+        </div>
+        <div class="p-3.5 rounded border border-outline-variant bg-surface-container-lowest">
+          <div class="flex items-center gap-1.5 text-label-md text-on-surface-variant">
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+            <span>Food</span>
+          </div>
+          <p class="font-body text-title-md text-on-surface tabular-nums mt-1">₹7,600</p>
+        </div>
+        <div class="p-3.5 rounded border border-outline-variant bg-surface-container-lowest">
+          <div class="flex items-center gap-1.5 text-label-md text-on-surface-variant">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary/40 shrink-0"></span>
+            <span>Activities</span>
+          </div>
+          <p class="font-body text-title-md text-on-surface tabular-nums mt-1">₹5,400</p>
+        </div>
+        <div class="p-3.5 rounded border border-outline-variant bg-surface-container-lowest">
+          <div class="flex items-center gap-1.5 text-label-md text-on-surface-variant">
+            <span class="w-2.5 h-2.5 rounded-full bg-outline shrink-0"></span>
+            <span>Miscellaneous</span>
+          </div>
+          <p class="font-body text-title-md text-on-surface tabular-nums mt-1">₹3,000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Body: Sticky Day Nav + Itinerary & Supporting Sections -->
+    <div class="grid grid-cols-12 gap-10 items-start">
+
+      <!-- Left Sticky Navigation (3 cols) -->
+      <aside class="col-span-3 sticky top-6 flex flex-col gap-2 bg-surface-container-lowest border border-outline-variant rounded-md p-4">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant px-2 pb-1">Itinerary jump</span>
+        <a href="#day-1" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-body text-label-lg">Day 1 · Old City &amp; Courtyards</a>
+        <a href="#day-2" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-lg">Day 2 · Amber Fort &amp; Stepwells</a>
+        <a href="#day-3" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-lg">Day 3 · Bazaars &amp; Crafts</a>
+        <a href="#day-4" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-lg">Day 4 · Gardens &amp; Departure</a>
+        <div class="border-t border-outline-variant my-1"></div>
+        <a href="#where-to-stay" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-md">Where to stay</a>
+        <a href="#getting-there" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-md">Getting there &amp; around</a>
+        <a href="#travel-tips" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-md">Travel tips</a>
+        <a href="#sources" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-md">Sources &amp; research</a>
+      </aside>
+
+      <!-- Right Main Content (9 cols) -->
+      <div class="col-span-9 flex flex-col gap-12">
+
+        <!-- C. Day-by-Day Itinerary -->
+        <section aria-labelledby="itinerary-heading" class="flex flex-col gap-6">
+          <h2 id="itinerary-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Day-by-day itinerary</h2>
+
+          <!-- Day 1 (Expanded) -->
+          <article id="day-1" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+            <header class="p-6 border-b border-outline-variant flex items-center justify-between gap-4 cursor-pointer" onclick="toggleDay(&#39;day-1-body&#39;, this)">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-body text-label-md">Day 1</span>
+                  <span class="font-body text-label-md text-on-surface-variant tabular-nums">Fri, 15 Jan 2027</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Arrival &amp; Pink City Courtyards</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Arrive by morning train, settle into your haveli, and explore the Walled City at an unhurried pace.</p>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-on-surface-variant shrink-0">expand_less</span>
+            </header>
+
+            <div id="day-1-body" class="p-6 flex flex-col gap-6">
+              <!-- Morning -->
+              <div class="flex flex-col gap-3">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-primary uppercase tracking-wider">Morning</span>
+                <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <h4 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">City Palace &amp; Chandra Mahal Courtyard</h4>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Walk through Mubarak Mahal and the Peacock Gate before midday crowds arrive.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md shrink-0">Culture</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-4 pt-2 text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Jaleb Chowk, Old City</span>
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> ~2 hours</span>
+                    <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[16px]">payments</span> ₹600 est. (2 tickets)</span>
+                    <a href="#sources" class="inline-flex items-center gap-1 text-primary hover:underline ml-auto">
+                      <span>Royal City Palace</span>
+                      <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Afternoon -->
+              <div class="flex flex-col gap-3">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-primary uppercase tracking-wider">Afternoon</span>
+                <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <h4 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Jantar Mantar Astronomical Observatory</h4>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">UNESCO-listed 18th-century stone sundials and geometric instruments right beside City Palace.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md shrink-0">History</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-4 pt-2 text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Gangori Bazaar</span>
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> ~1.5 hours</span>
+                    <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[16px]">payments</span> ₹100 est. (2 tickets)</span>
+                    <a href="#sources" class="inline-flex items-center gap-1 text-primary hover:underline ml-auto">
+                      <span>Rajasthan Tourism</span>
+                      <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Evening -->
+              <div class="flex flex-col gap-3">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-primary uppercase tracking-wider">Evening</span>
+                <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <h4 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Rajasthani Thali Dinner at Laxmi Misthan Bhandar</h4>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Classic dal baati churma and ghewar in Johari Bazaar after a sunset stroll past Hawa Mahal.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md shrink-0">Food &amp; Cuisine</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-4 pt-2 text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Johari Bazaar</span>
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> ~1.5 hours</span>
+                    <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[16px]">payments</span> ₹1,400 est.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 2 (Expanded) -->
+          <article id="day-2" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+            <header class="p-6 border-b border-outline-variant flex items-center justify-between gap-4 cursor-pointer" onclick="toggleDay(&#39;day-2-body&#39;, this)">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-body text-label-md">Day 2</span>
+                  <span class="font-body text-label-md text-on-surface-variant tabular-nums">Sat, 16 Jan 2027</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Amber Fort, Stepwells &amp; Sunset Views</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Head north to the Aravalli hills early for Amber Fort, Panna Meena ka Kund, and Nahargarh overlook.</p>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-on-surface-variant shrink-0">expand_less</span>
+            </header>
+
+            <div id="day-2-body" class="p-6 flex flex-col gap-4">
+              <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <span class="font-body text-label-md text-primary">Morning</span>
+                    <h4 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Amber Fort &amp; Sheesh Mahal</h4>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Arrive at 8:00 AM opening for soft light on the Mirror Palace and Maota Lake.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md shrink-0">Photography</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 pt-2 text-body-sm text-on-surface-variant tabular-nums">
+                  <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Amer, 11 km north</span>
+                  <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> ~2.5 hours</span>
+                  <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[16px]">payments</span> ₹200 est. (2 tickets)</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <span class="font-body text-label-md text-primary">Afternoon &amp; Evening</span>
+                    <h4 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Panna Meena ka Kund &amp; Nahargarh Sunset</h4>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Symmetrical 16th-century stepwell followed by panoramic golden-hour views over Jaipur.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md shrink-0">Culture</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 pt-2 text-body-sm text-on-surface-variant tabular-nums">
+                  <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Amer &amp; Nahargarh Ridge</span>
+                  <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> ~3 hours</span>
+                  <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[16px]">payments</span> ₹100 est.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 3 & Day 4 (Collapsed summary cards) -->
+          <article id="day-3" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+            <header class="p-6 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleDay(&#39;day-3-body&#39;, this)">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-body text-label-md">Day 3</span>
+                  <span class="font-body text-label-md text-on-surface-variant tabular-nums">Sun, 17 Jan 2027</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bazaars, Block Printing &amp; Albert Hall</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Anokhi Museum of Hand Printing, Bapu Bazaar textiles, and illuminated evening at Albert Hall.</p>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-on-surface-variant shrink-0">expand_more</span>
+            </header>
+            <div id="day-3-body" class="hidden p-6 pt-0 border-t border-outline-variant text-body-md text-on-surface-variant">
+              Morning visit to Anokhi Museum, afternoon textile walk in Bapu Bazaar, and evening at Albert Hall Museum.
+            </div>
+          </article>
+
+          <article id="day-4" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+            <header class="p-6 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleDay(&#39;day-4-body&#39;, this)">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-body text-label-md">Day 4</span>
+                  <span class="font-body text-label-md text-on-surface-variant tabular-nums">Mon, 18 Jan 2027</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Patrika Gate &amp; Return to Delhi</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Early morning photography at Patrika Gate, leisurely breakfast in C-Scheme, and evening return.</p>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-on-surface-variant shrink-0">expand_more</span>
+            </header>
+            <div id="day-4-body" class="hidden p-6 pt-0 border-t border-outline-variant text-body-md text-on-surface-variant">
+              Sunrise at Jawahar Circle&#39;s Patrika Gate, coffee at Curious Life, and 5:50 PM Shatabdi Express back to Delhi.
+            </div>
+          </article>
+        </section>
+
+        <!-- D. Accommodation Suggestions ("Where to stay") -->
+        <section id="where-to-stay" aria-labelledby="stay-heading" class="flex flex-col gap-5">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <h2 id="stay-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Where to stay</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Mid-range heritage stays well-located for Old City exploration.</p>
+            </div>
+          </div>
+
+          <div role="alert" class="flex items-center gap-3 p-3.5 rounded bg-primary-container/50 text-on-primary-container border border-primary/20">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">info</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Availability not verified. Check directly with the property.</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 items-stretch">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Alsisar Haveli</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sansar Chandra Road</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-2">Restored 1892 Rajput mansion with shaded courtyards and quiet pool, 10 minutes from Old City gates.</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface tabular-nums">~₹5,600 / night</span>
+                <a href="#sources" class="inline-flex items-center gap-1 text-primary text-label-md hover:underline">
+                  Source <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Pearl Palace Heritage</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hathroi Fort, Ajmer Road</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-2">Intimate boutique guesthouse with hand-painted rooms and easy access to Jaipur Junction.</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface tabular-nums">~₹4,800 / night</span>
+                <a href="#sources" class="inline-flex items-center gap-1 text-primary text-label-md hover:underline">
+                  Source <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Dera Mandawa</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sansar Chandra Road</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-2">Family-run heritage home offering warm courtyard breakfasts and local walking tips.</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface tabular-nums">~₹5,200 / night</span>
+                <a href="#sources" class="inline-flex items-center gap-1 text-primary text-label-md hover:underline">
+                  Source <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- E. Transportation Section ("Getting there & getting around") -->
+        <section id="getting-there" aria-labelledby="transport-heading" class="flex flex-col gap-5">
+          <h2 id="transport-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Getting there &amp; getting around</h2>
+
+          <div class="grid grid-cols-2 gap-4 items-stretch">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center gap-2.5 text-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">train</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Delhi → Jaipur (Intercity)</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Ajmer Shatabdi Express (morning) or Double Decker Express from New Delhi Railway Station. Smooth 4h 35m ride arriving directly in central Jaipur.
+              </p>
+              <div class="pt-2 border-t border-outline-variant flex items-center justify-between text-body-sm tabular-nums">
+                <span class="text-on-surface font-medium">~₹3,600 round-trip (2 pax)</span>
+                <a href="#sources" class="inline-flex items-center gap-1 text-primary hover:underline">IRCTC <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center gap-2.5 text-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">directions_car</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Getting around Jaipur</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Use app-based cabs or auto-rickshaws for Amber Fort and Nahargarh; walk between City Palace, Jantar Mantar, and Johari Bazaar.
+              </p>
+              <div class="pt-2 border-t border-outline-variant flex items-center justify-between text-body-sm tabular-nums">
+                <span class="text-on-surface font-medium">~₹4,800 est. local travel</span>
+                <a href="#sources" class="inline-flex items-center gap-1 text-primary hover:underline">Jaipur Metro <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- F. Travel Tips -->
+        <section id="travel-tips" aria-labelledby="tips-heading" class="bg-surface-container-low border border-outline-variant rounded-lg p-6 flex flex-col gap-4">
+          <h2 id="tips-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Travel tips</h2>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">wb_sunny</span>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">January weather</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pleasant 22°C afternoons, crisp 8–10°C mornings and evenings. Pack a light woollen layer.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">temple_hindu</span>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Local customs</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Modest shoulders and knees are appreciated at temples and heritage stepwells.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">confirmation_number</span>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Composite monument pass</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Consider the 2-day Rajasthan composite ticket if visiting Amber, Jantar Mantar, Nahargarh, and Albert Hall.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">verified_user</span>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Practical safety</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Agree on auto-rickshaw fares before boarding or use metered app rides; keep bottled water handy.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- G. Sources & Research -->
+        <section id="sources" aria-labelledby="sources-heading" class="flex flex-col gap-4">
+          <div>
+            <h2 id="sources-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Sources &amp; research</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Clear distinction between public source facts, planning estimates, and unverified availability.</p>
+          </div>
+
+          <div class="flex flex-col divide-y divide-outline-variant bg-surface-container-lowest border border-outline-variant rounded-md">
+            <div class="p-4 flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <a href="#sources" class="inline-flex items-center gap-1.5 font-body text-title-sm text-on-surface hover:text-primary">
+                  <span>Rajasthan Tourism — Jaipur Monuments &amp; Timings</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">tourism.rajasthan.gov.in · Supports Amber Fort, Jantar Mantar &amp; composite pass details</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                Checked from source
+              </span>
+            </div>
+
+            <div class="p-4 flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <a href="#sources" class="inline-flex items-center gap-1.5 font-body text-title-sm text-on-surface hover:text-primary">
+                  <span>Indian Railways — New Delhi to Jaipur Shatabdi Schedule</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">irctc.co.in · Supports train duration and approximate round-trip fare</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">calculate</span>
+                Estimate
+              </span>
+            </div>
+
+            <div class="p-4 flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <a href="#sources" class="inline-flex items-center gap-1.5 font-body text-title-sm text-on-surface hover:text-primary">
+                  <span>Heritage Haveli Listings — Alsisar &amp; Pearl Palace</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Property websites · Supports neighbourhood context and nightly rate range</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-body text-label-md shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">help_outline</span>
+                Not verified
+              </span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full border-t border-outline-variant bg-surface mt-auto">
+    <div class="max-w-[1240px] mx-auto px-12 py-6 flex items-center justify-between text-body-sm text-on-surface-variant">
+      <span>Tripwise · Editorial AI Travel Planner</span>
+      <span>Illustrative estimates · Always verify bookings directly</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDay(bodyId, headerEl) {
+      const body = document.getElementById(bodyId);
+      const icon = headerEl.querySelector('.material-symbols-outlined');
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        if (icon) icon.textContent = 'expand_less';
+      } else {
+        body.classList.add('hidden');
+        if (icon) icon.textContent = 'expand_more';
+      }
+    }
+  </script>
+
+
+</body></html>

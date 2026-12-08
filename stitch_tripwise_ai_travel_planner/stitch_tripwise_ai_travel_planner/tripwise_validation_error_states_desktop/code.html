@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tripwise — Form Validation &amp; Error States</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F8F7F2',
+        'pure-white': '#FFFFFF',
+        'deep-charcoal': '#202923',
+        'muted-grey': '#777E78',
+        'forest-green': '#267052',
+        'soft-sage': '#DCE9DF',
+        'warm-amber': '#E8A45B',
+        'light-neutral-grey': '#E7E8E3',
+        'primary': '#267052',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE9DF',
+        'on-primary-container': '#003825',
+        'secondary': '#E8A45B',
+        'on-secondary': '#2C1600',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#492900',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2EC',
+        'surface-container': '#ECEBE4',
+        'on-surface': '#202923',
+        'on-surface-variant': '#59605A',
+        'outline': '#777E78',
+        'outline-variant': '#E7E8E3',
+        'success': '#267052',
+        'on-success': '#FFFFFF',
+        'warning': '#A46A27',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEE0',
+        'on-warning-container': '#492900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'stagger-step': '45ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'stagger-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'stagger-step': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Crimson+Pro:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation (Same Shell) -->
+  <header class="w-full border-b border-outline-variant bg-surface">
+    <div class="max-w-[1240px] mx-auto px-12 py-4 flex items-center justify-between gap-8">
+      <a href="#top" class="flex items-center gap-2.5 text-on-surface">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-primary shrink-0">
+          <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.75"></circle>
+          <path d="M14 6.5L17.2 14L14 21.5L10.8 14L14 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">Tripwise</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-8">
+        <a href="#explore" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface">Explore</a>
+        <a href="#how-it-works" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface">How it works</a>
+        <a href="#about" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface">About</a>
+        <a href="#plan" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary font-body text-label-lg">
+          Plan a trip
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1240px] mx-auto px-12 py-10 flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Validation &amp; error recovery states</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+        Concise, human-friendly feedback for missing or invalid trip inputs, alongside calm recovery panels when generation or search providers fail.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Form Validation States (7 cols) -->
+      <section aria-labelledby="validation-heading" class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-8 shadow-sm flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+          <h2 id="validation-heading" data-design-text-token="headline-sm" class="font-body text-headline-sm text-on-surface">Form validation states</h2>
+          <span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-body text-label-md">4 fields need attention</span>
+        </div>
+
+        <!-- Top Summary Alert (Empty Form / Required Fields) -->
+        <div role="alert" class="flex items-start gap-3 p-4 rounded bg-error-container text-on-error-container border border-error/25">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm">Please check the highlighted fields before creating your plan.</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Your remaining entries have been kept intact.</span>
+          </div>
+        </div>
+
+        <!-- Missing Destination & Valid Departure -->
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Departure location</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5">my_location</span>
+              <input type="text" value="Delhi, India" class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-3.5 py-2.5 text-body-md text-on-surface">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Destination <span class="text-error">*</span></span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-error absolute left-3.5">location_on</span>
+              <input type="text" value placeholder="Enter destination" aria-invalid="true" class="w-full rounded bg-surface-container-lowest border border-error pl-10 pr-3.5 py-2.5 text-body-md text-on-surface focus:border-error focus:ring-1 focus:ring-error">
+            </div>
+            <span role="alert" class="font-body text-body-sm text-error flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+              Please enter a destination to plan your trip.
+            </span>
+          </label>
+        </div>
+
+        <!-- Invalid Date Range -->
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Travel dates <span class="text-error">*</span></span>
+          <div class="grid grid-cols-2 gap-4">
+            <input type="date" value="2027-01-20" aria-invalid="true" class="w-full rounded bg-surface-container-lowest border border-error px-3.5 py-2.5 text-body-md text-on-surface tabular-nums">
+            <input type="date" value="2027-01-15" aria-invalid="true" class="w-full rounded bg-surface-container-lowest border border-error px-3.5 py-2.5 text-body-md text-on-surface tabular-nums">
+          </div>
+          <span role="alert" class="font-body text-body-sm text-error flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+            Return date must be after your departure date.
+          </span>
+        </div>
+
+        <!-- Invalid Budget -->
+        <div class="flex flex-col gap-1.5 max-w-sm">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Total budget <span class="text-error">*</span></span>
+          <div class="flex rounded border border-error bg-surface-container-lowest overflow-hidden">
+            <span class="border-r border-error bg-surface-container-low px-3 py-2.5 text-body-md font-medium text-on-surface">INR (₹)</span>
+            <input type="number" value="0" aria-invalid="true" class="w-full border-0 bg-transparent px-3.5 py-2.5 text-body-md text-on-surface tabular-nums">
+          </div>
+          <span role="alert" class="font-body text-body-sm text-error flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+            Enter a budget greater than ₹0 for your group.
+          </span>
+        </div>
+
+        <!-- No Interests Selected -->
+        <div class="flex flex-col gap-2 pt-2 border-t border-outline-variant">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Interests <span class="text-error">*</span></span>
+          <div class="p-3 rounded border border-error bg-error-container/20 flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-md">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">restaurant</span> Food &amp; Cuisine
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-md">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">hiking</span> Adventure
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-md">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">forest</span> Nature
+            </span>
+          </div>
+          <span role="alert" class="font-body text-body-sm text-error flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+            Select at least one interest so we can tailor your itinerary.
+          </span>
+        </div>
+      </section>
+
+      <!-- Right: Generation & Provider Failure Recovery Cards (5 cols) -->
+      <section aria-labelledby="recovery-heading" class="col-span-5 flex flex-col gap-5">
+        <h2 id="recovery-heading" data-design-text-token="headline-sm" class="font-body text-headline-sm text-on-surface">Generation &amp; service errors</h2>
+
+        <!-- 1. API Generation Failure -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex items-start gap-3">
+            <span class="w-10 h-10 rounded-full bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_off</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-on-surface-variant">API generation failure</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">We couldn&#39;t generate your itinerary this time.</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Your trip details are safe. Please try again.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 pt-2 border-t border-outline-variant">
+            <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary/90 font-body text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              Retry
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-body text-label-lg cursor-pointer">
+              Edit Trip
+            </button>
+          </div>
+        </article>
+
+        <!-- 2. Search Provider Failure -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-4">
+          <div class="flex items-start gap-3">
+            <span class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">travel_explore</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-on-surface-variant">Search provider unavailable</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Live local sources are temporarily unreachable.</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">We couldn&#39;t verify opening hours or property links right now. Retry to fetch fresh sources, or edit your trip.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 pt-2 border-t border-outline-variant">
+            <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary/90 font-body text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              Retry
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-body text-label-lg cursor-pointer">
+              Edit Trip
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. Invalid AI Response -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-4">
+          <div class="flex items-start gap-3">
+            <span class="w-10 h-10 rounded-full bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sync_problem</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-on-surface-variant">Incomplete itinerary format</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Your itinerary came back incomplete.</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">We discarded the partial draft so you only see reliable recommendations. Your trip details are safe.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 pt-2 border-t border-outline-variant">
+            <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary/90 font-body text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              Retry
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-body text-label-lg cursor-pointer">
+              Edit Trip
+            </button>
+          </div>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="w-full border-t border-outline-variant bg-surface mt-auto">
+    <div class="max-w-[1240px] mx-auto px-12 py-6 flex items-center justify-between text-body-sm text-on-surface-variant">
+      <span>Tripwise · Editorial AI Travel Planner</span>
+      <span>Illustrative estimates · Always verify bookings directly</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

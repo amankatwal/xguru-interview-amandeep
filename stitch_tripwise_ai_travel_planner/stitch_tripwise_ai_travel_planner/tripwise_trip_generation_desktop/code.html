@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tripwise — Preparing your Jaipur itinerary</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F8F7F2',
+        'pure-white': '#FFFFFF',
+        'deep-charcoal': '#202923',
+        'muted-grey': '#777E78',
+        'forest-green': '#267052',
+        'soft-sage': '#DCE9DF',
+        'warm-amber': '#E8A45B',
+        'light-neutral-grey': '#E7E8E3',
+        'primary': '#267052',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE9DF',
+        'on-primary-container': '#003825',
+        'secondary': '#E8A45B',
+        'on-secondary': '#2C1600',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#492900',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2EC',
+        'surface-container': '#ECEBE4',
+        'on-surface': '#202923',
+        'on-surface-variant': '#59605A',
+        'outline': '#777E78',
+        'outline-variant': '#E7E8E3',
+        'success': '#267052',
+        'on-success': '#FFFFFF',
+        'warning': '#A46A27',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEE0',
+        'on-warning-container': '#492900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'stagger-step': '45ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'stagger-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'stagger-step': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Crimson+Pro:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes routePulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .animate-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+    .animate-route { animation: routePulse 2.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation (Same Shell) -->
+  <header class="w-full border-b border-outline-variant bg-surface">
+    <div class="max-w-[1240px] mx-auto px-12 py-4 flex items-center justify-between gap-8">
+      <a href="#top" class="flex items-center gap-2.5 text-on-surface">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-primary shrink-0">
+          <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.75"></circle>
+          <path d="M14 6.5L17.2 14L14 21.5L10.8 14L14 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">Tripwise</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-8">
+        <a href="#explore" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Explore</a>
+        <a href="#how-it-works" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">How it works</a>
+        <a href="#about" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+        <a href="#plan" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change font-body text-label-lg">
+          Plan a trip
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Loading Experience -->
+  <main class="flex-1 w-full max-w-[1240px] mx-auto px-12 py-16 flex items-center justify-center">
+    <section aria-live="polite" class="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-lg p-10 shadow-sm flex flex-col gap-8">
+
+      <!-- Submitted Destination & Compact Trip Summary -->
+      <div class="flex flex-col items-center text-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">explore</span>
+          Crafting your itinerary
+        </span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+          Planning your Jaipur getaway
+        </h1>
+        <div class="flex flex-wrap items-center justify-center gap-2 text-body-md text-on-surface-variant tabular-nums">
+          <span>Delhi → Jaipur</span>
+          <span aria-hidden="true">·</span>
+          <span>15 Jan – 18 Jan 2027</span>
+          <span aria-hidden="true">·</span>
+          <span>4 Days</span>
+          <span aria-hidden="true">·</span>
+          <span>2 Travellers</span>
+          <span aria-hidden="true">·</span>
+          <span>₹45,000 budget</span>
+        </div>
+      </div>
+
+      <!-- Tasteful Animated Editorial Travel Illustration -->
+      <div class="w-full py-6 px-6 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center">
+        <svg width="360" height="120" viewBox="0 0 360 120" fill="none" aria-hidden="true" class="max-w-full">
+          <!-- Horizon & Hills -->
+          <path d="M24 96H336" stroke="#E7E8E3" stroke-width="1.5" stroke-linecap="round"></path>
+          <path d="M40 96L92 54L138 96" stroke="#777E78" stroke-width="1.5" stroke-linejoin="round" opacity="0.55"></path>
+          <path d="M112 96L156 64L198 96" stroke="#777E78" stroke-width="1.5" stroke-linejoin="round" opacity="0.4"></path>
+          <!-- Dotted Route Path -->
+          <path d="M56 76C106 32 168 32 218 68C252 92 286 78 308 54" stroke="#267052" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" class="animate-route"></path>
+          <!-- Origin Pin -->
+          <circle cx="56" cy="76" r="5" fill="#DCE9DF" stroke="#267052" stroke-width="2"></circle>
+          <!-- Travelling Compass / Marker -->
+          <g class="animate-float" style="transform-box: fill-box; transform-origin: center;">
+            <circle cx="218" cy="68" r="14" fill="#FFFFFF" stroke="#267052" stroke-width="2"></circle>
+            <path d="M218 59L221.5 68L218 77L214.5 68L218 59Z" fill="#267052"></path>
+          </g>
+          <!-- Destination Amber Pin -->
+          <circle cx="308" cy="54" r="6" fill="#E8A45B" stroke="#202923" stroke-width="1.5"></circle>
+        </svg>
+      </div>
+
+      <!-- Visual Stepped Progress Indicator (No fake percentage) -->
+      <div class="flex flex-col gap-5">
+        <div class="grid grid-cols-4 gap-2" aria-hidden="true">
+          <div class="h-1.5 rounded-full bg-primary"></div>
+          <div class="h-1.5 rounded-full bg-primary/60 animate-route"></div>
+          <div class="h-1.5 rounded-full bg-outline-variant"></div>
+          <div class="h-1.5 rounded-full bg-outline-variant"></div>
+        </div>
+
+        <ul class="flex flex-col gap-3.5" aria-label="Planning stages">
+          <li class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Gathering destination information.</span>
+          </li>
+
+          <li class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0 animate-route">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">travel_explore</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Exploring places and attractions.</span>
+          </li>
+
+          <li class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">hotel</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Reviewing accommodation and transport options.</span>
+          </li>
+
+          <li class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit_calendar</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Preparing your personalised itinerary.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Subtle Footer Note -->
+      <div class="pt-4 border-t border-outline-variant flex items-center justify-between text-body-sm text-on-surface-variant">
+        <span>Balancing travel pace: Balanced · Mid-range stays</span>
+        <button type="button" class="text-primary hover:underline font-medium cursor-pointer">Cancel</button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="w-full border-t border-outline-variant bg-surface mt-auto">
+    <div class="max-w-[1240px] mx-auto px-12 py-6 flex items-center justify-between text-body-sm text-on-surface-variant">
+      <span>Tripwise · Editorial AI Travel Planner</span>
+      <span>Illustrative estimates · Always verify bookings directly</span>
+    </div>
+  </footer>
+
+
+
+</body></html>
