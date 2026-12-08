@@ -147,12 +147,16 @@ describe("tripPlanApiResponseSchema", () => {
         },
         budgetSummary: {
           totalBudget: 10000,
-          estimatedTotal: 6500,
-          remainingOrOverage: 3500,
+          knownSubtotal: 6500,
+          estimatedTotal: null,
+          remainingOrOverage: null,
+          overageAmount: 0,
+          isComplete: false,
           isOverBudget: false,
-          utilizationPercent: 65,
+          utilizationPercent: null,
           currency: "INR",
           unavailableCategories: ["accommodation"],
+          mismatchedCurrencyCategories: [],
         },
         sources: [
           {

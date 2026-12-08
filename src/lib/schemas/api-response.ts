@@ -18,12 +18,16 @@ export const normalisedSourceSchema = z.object({
 
 export const budgetSummarySchema = z.object({
   totalBudget: z.number().finite().positive(),
+  knownSubtotal: z.number().finite().nonnegative(),
   estimatedTotal: z.number().finite().nonnegative().nullable(),
   remainingOrOverage: z.number().finite().nullable(),
+  overageAmount: z.number().finite().nonnegative(),
+  isComplete: z.boolean(),
   isOverBudget: z.boolean(),
   utilizationPercent: z.number().finite().nonnegative().nullable(),
   currency: z.enum(SUPPORTED_CURRENCY_CODES),
   unavailableCategories: z.array(z.enum(BUDGET_CATEGORIES)),
+  mismatchedCurrencyCategories: z.array(z.enum(BUDGET_CATEGORIES)),
 });
 
 export const tripPlanDataSchema = z.object({
