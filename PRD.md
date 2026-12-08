@@ -113,19 +113,20 @@ A leisure traveller who wants a practical itinerary and an approximate understan
 
 ## 4. Core user journey
 
-1. The user opens the landing page.
-2. The user chooses whether to enter exact travel dates or a trip duration.
-3. The user enters origin, destination, budget, currency, traveller count, interests, and optional preferences.
-4. Client-side Zod validation provides immediate field-level feedback.
-5. The user submits the form.
-6. The server validates the request again.
-7. The server retrieves relevant public information from the configured search provider.
-8. The server sends validated trip details and retrieved source material to OpenAI through the Vercel AI SDK.
-9. OpenAI returns a structured itinerary object.
-10. The server validates the model output and verifies that referenced source IDs exist in the retrieved source set.
-11. The server calculates the budget totals deterministically in application code.
-12. The client renders the structured itinerary, cost breakdown, source references, and confidence labels.
-13. The user can edit the trip inputs or start a new trip.
+1. The user opens the public marketing homepage at `/`.
+2. The user chooses a working `Plan a trip` / `Start planning` call to action, which navigates to `/planner`.
+3. On `/planner`, the user chooses whether to enter exact travel dates or a trip duration.
+4. The user enters origin, destination, budget, currency, traveller count, interests, and optional preferences.
+5. Client-side Zod validation provides immediate field-level feedback.
+6. The user submits the form.
+7. The server validates the request again.
+8. The server retrieves relevant public information from the configured search provider.
+9. The server sends validated trip details and retrieved source material to OpenAI through the Vercel AI SDK.
+10. OpenAI returns a structured itinerary object.
+11. The server validates the model output and verifies that referenced source IDs exist in the retrieved source set.
+12. The server calculates the budget totals deterministically in application code.
+13. The client renders the structured itinerary, cost breakdown, source references, and confidence labels.
+14. The user can edit the trip inputs or start a new trip.
 
 **Failure path:** If validation, search, model generation, or output validation fails, show a specific, human-readable error. Preserve the user's form data and provide a retry action. Never silently replace failed live results with hardcoded sample results.
 
@@ -400,19 +401,130 @@ Suggested visual direction:
 
 The exact brand name, palette, and typography may be decided in Stitch. Store reusable colours, spacing, radii, shadows, and typography choices as design tokens rather than scattering values throughout components.
 
-### 6.2 Screen A — Landing and trip builder
+### 6.2 Screen A — Existing trip planner page (`/planner`)
 
-Required elements:
+The trip-planning page that currently lives at `/` must be moved to `/planner` without redesigning or removing its existing functionality. This is a route separation, not a replacement of the existing trip builder.
 
-- Product name/logo and compact navigation.
-- Clear headline describing the value of the planner.
-- Short explanation of what the user will receive.
-- Trip form as the primary visual focus.
-- Clear required/optional field distinction.
-- Trust note explaining that some costs are estimates and source links are included where available.
-- A primary CTA with loading/disabled states.
+Preserve the current Tripwise trip-planner experience as-is:
 
-Desktop may use a split layout, with the form as the main column and a supporting visual or concise explanation beside it. On mobile, the form must be the focus and should appear without excessive scrolling.
+- Existing editorial hero and trip-form composition.
+- Existing trip form fields, labels, required indicators, validation messages, and responsive behaviour.
+- Existing Zustand draft and request lifecycle.
+- Existing Zod validation and API submission flow.
+- Existing planning/loading, results, and error/retry states.
+- Existing itinerary, budget, accommodation, transportation, tips, and source components.
+- Existing Motion configuration and reduced-motion behaviour.
+- Existing styling, typography, design tokens, and component-level interactions.
+
+Only make the route-level changes required to host the current trip planner at `/planner`. Keep `TripPlannerShell` as the orchestration component and mount it from `src/app/planner/page.tsx` (or the equivalent App Router route file).
+
+The existing form must remain directly accessible at `/planner#planner-form`. The form container must expose the `planner-form` anchor ID if it does not already do so.
+
+The planner page header may update navigation destinations so links to the public homepage sections use absolute paths such as `/#explore`, `/#how-it-works`, and `/#about`. The planner's own primary CTA must remain focused on the form and must not create a loop or dead link.
+
+Do not change the backend API contract, API route, OpenAI integration, Tavily integration, Zod schemas, Zustand state model, budget calculation, or itinerary output shape as part of this route move.
+
+### 6.2A Screen A1 — New public marketing homepage (`/`)
+
+Create a new public-facing homepage at `/`. Its purpose is to explain the Tripwise product and lead visitors into the existing planner at `/planner`. It must not replace or duplicate the actual trip form.
+
+The new homepage should use the established Tripwise Editorial Travel design system and existing design tokens. It may have its own page composition, but it must remain visually consistent with the existing planner page.
+
+#### Required homepage sections
+
+1. **Public navigation**
+   - Tripwise compass logo and wordmark; clicking the logo returns to `/`.
+   - `Explore` links to `/#explore`.
+   - `How it works` links to `/#how-it-works`.
+   - `About` links to `/#about`.
+   - A prominent `Plan a trip` CTA navigates to `/planner#planner-form`.
+   - On mobile, use an accessible compact menu or compact navigation; all links must remain keyboard accessible.
+
+2. **Hero section**
+   - A concise product-value headline, e.g. “Your next adventure, thoughtfully planned.”
+   - Supporting copy explaining that Tripwise combines trip preferences, public travel information, and budget-aware planning into a structured itinerary.
+   - Primary CTA: `Plan a trip` → `/planner#planner-form`.
+   - Secondary CTA: `See how it works` → `/#how-it-works`.
+   - Use one editorial destination visual or restrained travel illustration that complements the copy. Do not let imagery overpower the CTA.
+   - Do not put the entire trip form on the marketing homepage.
+
+3. **Explore / product value section (`id="explore"`)**
+   - Explain the core capabilities: personalised day-by-day itinerary, budget breakdown, accommodation-area guidance, transport planning, travel tips, and source transparency.
+   - Use a small set of reusable feature cards with clear headings and concise descriptions.
+   - These cards are explanatory content, not fake interactive tools or destination search results.
+
+4. **How it works section (`id="how-it-works"`)**
+   - Step 1: Tell Tripwise where and when you want to travel, your budget, traveller count, and interests.
+   - Step 2: Tripwise gathers relevant public information and organises it with the user's preferences.
+   - Step 3: Review a day-by-day itinerary, cost estimates, useful guidance, and source links.
+   - Include a CTA to `/planner#planner-form`.
+   - Do not imply that the app books travel or confirms real-time availability.
+
+5. **Trust and transparency section**
+   - Explain that source-backed information is labelled `Checked from source`.
+   - Explain that approximate costs are labelled `Estimate`.
+   - Explain that unconfirmed details are labelled `Not verified`.
+   - State that Tripwise is a planning assistant, not a booking service, and that prices/availability can change.
+
+6. **About section (`id="about"`)**
+   - Briefly explain the product's purpose: reduce scattered travel research and help users build a practical plan around their constraints and preferences.
+   - Keep copy factual and product-focused. Do not invent founder biographies, company claims, awards, user counts, reviews, or customer testimonials.
+
+7. **Final call to action**
+   - A clear closing message inviting the user to create a trip plan.
+   - Primary CTA navigates to `/planner#planner-form`.
+
+8. **Footer**
+   - Tripwise logo/wordmark linking to `/`.
+   - Links to `/#explore`, `/#how-it-works`, and `/#about`.
+   - A `Plan a trip` link to `/planner#planner-form`.
+   - No dead `#` links, fake social links, or non-functional buttons.
+
+#### Homepage interaction and route-button requirements
+
+- Every visible navigation item and CTA must have a real destination.
+- `Explore`, `How it works`, and `About` must scroll to existing sections on the homepage using valid anchor IDs.
+- When these links appear on `/planner`, they must navigate to the corresponding homepage anchors using absolute paths (`/#explore`, `/#how-it-works`, `/#about`).
+- `Plan a trip`, `Start planning`, and equivalent primary CTAs must navigate to `/planner#planner-form`.
+- The Tripwise logo must navigate to `/`.
+- Do not create separate `/explore`, `/about`, or `/how-it-works` pages for this MVP unless a later requirement explicitly asks for them. These are homepage sections, not separate routes.
+- Do not use `href="#"`, placeholder click handlers, disabled-looking controls presented as active buttons, or buttons with no action.
+- Use Next.js `Link` for route navigation and ordinary anchor links for same-page section navigation where appropriate.
+- Preserve browser back/forward behaviour and use native navigation semantics.
+- Smooth scrolling may be used, but it must respect reduced-motion preferences and must not break keyboard navigation or focus visibility.
+
+#### Visual and responsive requirements
+
+- Reuse the current Tripwise palette, typography, border, radius, and spacing tokens.
+- Keep the warm, calm, editorial travel aesthetic.
+- Design desktop at approximately 1440px and mobile at approximately 390px; also verify narrow mobile widths.
+- Use a clear visual hierarchy and keep the primary CTA visible without excessive scrolling.
+- Use generous but controlled whitespace; do not create an oversized hero that hides the product explanation and CTA.
+- Ensure feature cards stack cleanly on mobile and navigation does not overflow.
+- Maintain semantic headings, sufficient contrast, visible focus states, descriptive link text, and at least 44px touch targets for major mobile controls.
+- Respect `prefers-reduced-motion` and use the existing Motion provider and shared motion utilities.
+
+#### Content integrity restrictions
+
+- Do not add fabricated testimonials, review scores, customer counts, trip counts, awards, partner logos, or unverifiable performance claims.
+- Do not show a fake generated itinerary, fake hotel availability, fabricated prices, or invented source links as if they were live data.
+- Any visual itinerary preview must be clearly labelled as an illustrative interface preview, not a real or verified trip result. Prefer capability cards over sample costs or a fake live result.
+- Do not add a booking flow, payment UI, authentication, user accounts, or saved-trip functionality.
+
+### 6.2B Non-regression requirements for the route split
+
+The route split must be additive and must not be treated as permission to rewrite the existing planner. The following must remain unchanged in behaviour:
+
+- Form draft values and validation behaviour.
+- Zustand request lifecycle and stale-request protection.
+- `POST /api/trips/plan` request/response contract.
+- Tavily and OpenAI server-only integrations.
+- Itinerary schema, source verification, and confidence badges.
+- Deterministic budget calculation and incomplete/over-budget states.
+- Loading, success, and error transitions.
+- Edit Trip, retry, cancel, and Plan Another Trip behaviour.
+
+The only expected changes to the planner route are moving its page entry point to `/planner`, ensuring the `planner-form` anchor exists, and adjusting navigation links so they resolve correctly from the new route.
 
 ### 6.3 Screen B — Planning state
 
@@ -571,7 +683,9 @@ All calls to OpenAI and the search provider must happen on the server. The brows
 ```text
 app/
   layout.tsx
-  page.tsx
+  page.tsx                  # New public marketing homepage (/)
+  planner/
+    page.tsx                # Existing trip planner shell moved from (/)
   globals.css
   api/
     trips/
@@ -579,9 +693,18 @@ app/
         route.ts
 
 components/
+  marketing/                # New homepage-only sections and presentation components
+    marketing-header.tsx
+    hero-section.tsx
+    explore-section.tsx
+    how-it-works-section.tsx
+    trust-section.tsx
+    about-section.tsx
+    final-cta.tsx
+    marketing-footer.tsx
   layout/
-    site-header.tsx
-    site-footer.tsx
+    site-header.tsx          # Existing planner header; preserve its visual treatment
+    site-footer.tsx          # Existing planner footer; preserve its visual treatment
   trip-form/
     trip-form.tsx
     date-mode-field.tsx
@@ -650,9 +773,20 @@ The structure is a guide, not a requirement to create every file. During a time-
 
 ### 8.4 Next.js routing
 
-**Page route**
+**Public page routes**
 
-- `/` — landing page, trip form, and generated results state.
+| Route | Responsibility | Required behaviour |
+|---|---|---|
+| `/` | New public marketing homepage | Explains Tripwise, contains working in-page navigation sections, and directs visitors to `/planner#planner-form`. It does not contain or duplicate the active trip form. |
+| `/planner` | Existing trip planner application | Hosts the current trip planner page, form, planning state, results, and error state without redesigning or changing their existing behaviour. |
+| `/planner#planner-form` | Direct entry to the trip form | Scrolls to the existing trip form on the planner page. |
+| `/#explore` | Homepage Explore section | Scrolls to the product capability section. |
+| `/#how-it-works` | Homepage How it works section | Scrolls to the three-step explainer. |
+| `/#about` | Homepage About section | Scrolls to the product-purpose section. |
+
+`Explore`, `How it works`, and `About` are homepage section anchors, not separate routes in the MVP. When shown on `/planner`, these links must use the absolute homepage destinations `/#explore`, `/#how-it-works`, and `/#about`.
+
+All `Plan a trip` / `Start planning` calls to action must navigate to `/planner#planner-form`. The logo must navigate to `/`. No visible navigation control may use a dead placeholder destination such as `href="#"`.
 
 **API route**
 
@@ -667,7 +801,11 @@ Use App Router Route Handlers under `app/api/.../route.ts`. Do not mix the Pages
 
 ### 8.5 Component boundaries
 
-- `page.tsx`: page composition and Client Component boundaries.
+- `app/page.tsx`: public marketing homepage composition; prefer Server Components for static sections and use Client Components only for genuinely interactive navigation/menu behaviour.
+- `app/planner/page.tsx`: mounts the existing `TripPlannerShell`; keep it as a Server Component unless there is a concrete reason otherwise.
+- `MarketingHeader` / `MarketingFooter`: public homepage navigation with working section anchors and `/planner#planner-form` calls to action.
+- Marketing section components: explain product capabilities, the planning process, transparency, and product purpose without introducing fake live data.
+- `TripPlannerShell`: existing client-side planner state orchestration; preserve its current form/loading/results/error behaviour.
 - `TripForm`: controlled form, draft updates through Zustand, field validation, and submit action.
 - `PlanningState`: loading feedback while request is pending.
 - `ItineraryView`: receives a validated typed response and renders sections.
@@ -1369,6 +1507,15 @@ The MVP is accepted when all P0 criteria below are met:
 
 ### UX
 
+- [ ] `/` renders a new public marketing homepage.
+- [ ] `/planner` renders the existing trip planner with its current functionality preserved.
+- [ ] The existing trip form is reachable at `/planner#planner-form`.
+- [ ] Homepage navigation links reach the Explore, How it works, and About sections.
+- [ ] Navigation links shown on `/planner` return to the matching homepage sections.
+- [ ] Every Plan a trip / Start planning CTA navigates to `/planner#planner-form`.
+- [ ] The Tripwise logo navigates to `/`.
+- [ ] No visible navigation button or link is a dead placeholder.
+- [ ] The route split does not regress form validation, API integration, loading, results, or error recovery.
 - [ ] The UI is original and polished, not an unchanged starter template.
 - [ ] Loading, empty, error, and success states exist.
 - [ ] The itinerary is structured, not raw AI text.
@@ -1419,6 +1566,8 @@ This is a prioritisation guide for the live assessment, not a reason to work bey
 | UI work consumes too much time | Core functionality remains incomplete | Use Stitch for direction, shadcn/ui for primitives, and defer decorative motion. |
 | Provider quota or network error | Plan generation fails | Use concise errors, preserve form state, bound retries, and avoid fake fallback results. |
 | Mobile layout breaks | Poor assessment experience | Use responsive components and manually test narrow viewport widths. |
+| Route split breaks existing planner behaviour | Users may lose access to the working trip flow | Move the existing planner shell intact to `/planner`, keep its state/actions intact, and test direct navigation plus every homepage CTA. |
+| Marketing navigation contains dead links | Visitors cannot reach product sections or start planning | Map every navigation item to a valid section anchor or `/planner#planner-form`; test all links on desktop and mobile. |
 
 ---
 

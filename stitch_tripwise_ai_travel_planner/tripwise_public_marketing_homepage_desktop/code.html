@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tripwise — Your next adventure, thoughtfully planned</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F8F7F2',
+        'pure-white': '#FFFFFF',
+        'deep-charcoal': '#202923',
+        'muted-grey': '#777E78',
+        'forest-green': '#267052',
+        'soft-sage': '#DCE9DF',
+        'warm-amber': '#E8A45B',
+        'light-neutral-grey': '#E7E8E3',
+        'primary': '#267052',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE9DF',
+        'on-primary-container': '#003825',
+        'secondary': '#E8A45B',
+        'on-secondary': '#2C1600',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#492900',
+        'surface': '#F8F7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2EC',
+        'surface-container': '#ECEBE4',
+        'on-surface': '#202923',
+        'on-surface-variant': '#59605A',
+        'outline': '#777E78',
+        'outline-variant': '#E7E8E3',
+        'success': '#267052',
+        'on-success': '#FFFFFF',
+        'warning': '#A46A27',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEE0',
+        'on-warning-container': '#492900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'stagger-step': '45ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'stagger-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'stagger-step': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Crimson+Pro:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .motion-enter { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .motion-enter {
+      animation: fadeRise 420ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 2. Navigation -->
+  <header class="w-full border-b border-outline-variant bg-surface sticky top-0 z-30">
+    <div class="max-w-[1240px] mx-auto px-12 py-4 flex items-center justify-between gap-8">
+      <!-- Left: Logo + Wordmark -->
+      <a href="/" class="flex items-center gap-2.5 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-primary shrink-0">
+          <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.75"></circle>
+          <path d="M14 6.5L17.2 14L14 21.5L10.8 14L14 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">Tripwise</span>
+      </a>
+
+      <!-- Centre: Section Navigation -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-10">
+        <a href="/#explore" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Explore</a>
+        <a href="/#how-it-works" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">How it works</a>
+        <a href="/#about" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+      </nav>
+
+      <!-- Right: Primary Action -->
+      <a href="/planner#planner-form" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary/90 active:scale-[0.99] transition-colors duration-state-change font-body text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        Plan a trip
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full">
+
+    <!-- 3. Editorial Hero Section -->
+    <section class="w-full max-w-[1240px] mx-auto px-12 py-16">
+      <div class="grid grid-cols-12 gap-12 items-center">
+        <!-- Left Column: Editorial Headline & Actions (6 cols) -->
+        <div class="col-span-6 flex flex-col gap-6 motion-enter">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tracking-wide">YOUR NEXT ADVENTURE STARTS HERE</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">
+            Your next adventure, thoughtfully planned.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            From choosing where to go to figuring out what to do and how much to spend, Tripwise helps turn your travel ideas into a personalised itinerary.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="/planner#planner-form" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-primary text-on-primary hover:bg-primary/90 active:scale-[0.99] transition-colors duration-state-change font-body text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span>Plan your trip →</span>
+            </a>
+            <a href="/#how-it-works" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low active:scale-[0.99] transition-colors duration-state-change font-body text-label-lg">
+              <span>Discover how it works</span>
+            </a>
+          </div>
+
+          <!-- Three Small Product Highlights -->
+          <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-outline-variant text-body-sm text-on-surface-variant">
+            <li class="inline-flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+              <span>Personalised itineraries</span>
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+              <span>Budget-aware planning</span>
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+              <span>Real travel sources</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Column: Editorial Destination Photography (6 cols) -->
+        <div class="col-span-6 motion-enter" style="animation-delay: 80ms;">
+          <figure class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAu6RRzXGA-liR-S7YGqR3ViNoXABnqh-XLSUsPo32SxEfgvut2-N1bA7PE1gPvKrYF8r43-XaFKANbjwYbjdwupEPDPGizTYX9E_NuD_pKpbJIJNVlOfzNqOjpIpu95puZN-RXwAYe1ybOYFprUQHGxtHTKjRxz-DEyCbDMQSX9ZNA-ZpmUjvDB1DmbLGrdz9SzcCMwihHp7LcV50LMasHMkgsN2RjvxqpiggYvXpPICDQMi__wPPwD1-ILvYjRbg" alt="Sunlit coastal hillside village overlooking calm turquoise water in golden morning light" class="w-full h-[420px] object-cover">
+            <figcaption class="px-5 py-3.5 flex items-center justify-between border-t border-outline-variant bg-surface-container-lowest">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Structured daily plans, stays, transport &amp; cited sources</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                Source-backed
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Explore Section -->
+    <section id="explore" class="w-full border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1240px] mx-auto px-12 py-16 flex flex-col gap-10">
+        <div class="max-w-2xl flex flex-col gap-3">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">EXPLORE TRIPWISE</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            Everything you need to plan a better trip.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+            Less time researching. More time looking forward to the journey.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 items-stretch">
+          <!-- Card 1 -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3 hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-surface-enter">
+            <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Personalised itineraries</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Get a day-by-day travel plan based on your interests, preferences, and travel pace.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3 hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-surface-enter">
+            <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Budget-aware planning</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Understand estimated travel expenses across accommodation, transportation, food, and activities.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3 hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-surface-enter">
+            <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Discover places</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Explore attractions, local experiences, food, culture, and destinations that match your interests.
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3 hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-surface-enter">
+            <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hotel</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Stay recommendations</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Explore suitable neighbourhoods and accommodation suggestions for your travel style.
+            </p>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3 hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-surface-enter">
+            <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">train</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Transportation guidance</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Understand how to reach your destination and move around once you arrive.
+            </p>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3 hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-surface-enter">
+            <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Source transparency</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              See where travel information comes from and distinguish checked information from estimates.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How It Works Section -->
+    <section id="how-it-works" class="w-full border-t border-outline-variant bg-surface">
+      <div class="max-w-[1240px] mx-auto px-12 py-16 flex flex-col gap-10">
+        <div class="flex items-end justify-between gap-8">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">HOW IT WORKS</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              From travel idea to travel itinerary.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+              Planning your next getaway doesn&#39;t have to be complicated.
+            </p>
+          </div>
+
+          <a href="/planner#planner-form" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary/90 active:scale-[0.99] transition-colors duration-state-change font-body text-label-lg shrink-0">
+            <span>Start planning →</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 items-stretch">
+          <!-- Step 1 -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <div class="w-full h-36 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center p-4">
+              <svg width="200" height="96" viewBox="0 0 200 96" fill="none" aria-hidden="true">
+                <rect x="20" y="10" width="160" height="76" rx="6" fill="#FFFFFF" stroke="#E7E8E3" stroke-width="1.5"></rect>
+                <rect x="34" y="24" width="60" height="10" rx="3" fill="#DCE9DF"></rect>
+                <rect x="102" y="24" width="64" height="10" rx="3" fill="#F3F2EC" stroke="#E7E8E3"></rect>
+                <rect x="34" y="44" width="38" height="12" rx="6" fill="#267052"></rect>
+                <rect x="78" y="44" width="42" height="12" rx="6" fill="#F3F2EC" stroke="#E7E8E3"></rect>
+                <rect x="126" y="44" width="40" height="12" rx="6" fill="#F3F2EC" stroke="#E7E8E3"></rect>
+                <rect x="34" y="66" width="132" height="10" rx="4" fill="#267052" opacity="0.85"></rect>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">STEP 1</span>
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Tell us about your trip</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Choose your destination, travel dates, budget, number of travellers, and the experiences you enjoy.
+              </p>
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <div class="w-full h-36 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center p-4">
+              <svg width="200" height="96" viewBox="0 0 200 96" fill="none" aria-hidden="true">
+                <circle cx="88" cy="48" r="26" fill="#FFFFFF" stroke="#267052" stroke-width="1.75"></circle>
+                <path d="M107 67L124 84" stroke="#267052" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M76 48H100M88 36V60" stroke="#DCE9DF" stroke-width="2" stroke-linecap="round"></path>
+                <rect x="130" y="20" width="48" height="12" rx="3" fill="#FFFFFF" stroke="#E7E8E3"></rect>
+                <rect x="130" y="38" width="40" height="12" rx="3" fill="#DCE9DF"></rect>
+                <rect x="130" y="56" width="48" height="12" rx="3" fill="#FFEEE0"></rect>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">STEP 2</span>
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">We research and organise</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Tripwise gathers relevant public travel information and organises recommendations around your preferences.
+              </p>
+            </div>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <div class="w-full h-36 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center p-4">
+              <svg width="200" height="96" viewBox="0 0 200 96" fill="none" aria-hidden="true">
+                <rect x="24" y="10" width="152" height="76" rx="6" fill="#FFFFFF" stroke="#E7E8E3" stroke-width="1.5"></rect>
+                <circle cx="44" cy="30" r="6" fill="#267052"></circle>
+                <rect x="58" y="25" width="96" height="9" rx="3" fill="#ECEBE4"></rect>
+                <circle cx="44" cy="50" r="6" fill="#DCE9DF" stroke="#267052" stroke-width="1.5"></circle>
+                <rect x="58" y="45" width="80" height="9" rx="3" fill="#ECEBE4"></rect>
+                <circle cx="44" cy="70" r="6" fill="#E8A45B"></circle>
+                <rect x="58" y="65" width="88" height="9" rx="3" fill="#ECEBE4"></rect>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">STEP 3</span>
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Explore your itinerary</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Get a structured travel plan with daily activities, estimated expenses, practical guidance, and source links.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Trust and Transparency Section -->
+    <section class="w-full border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1240px] mx-auto px-12 py-16 flex flex-col gap-8">
+        <div class="max-w-2xl flex flex-col gap-2">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">TRANSPARENCY BY DESIGN</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            Travel planning you can understand and trust.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+              Checked from source
+            </span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Information supported by retrieved public sources.
+            </p>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calculate</span>
+              Estimate
+            </span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Approximate costs and planning assumptions that may change.
+            </p>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-body text-label-md">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">help_outline</span>
+              Not verified
+            </span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Details that could not be confirmed from the available sources.
+            </p>
+          </article>
+        </div>
+
+        <div role="note" class="flex items-center gap-3 p-4 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md">
+            Tripwise helps you plan. It does not book flights, hotels, or activities. Always confirm current prices and availability directly with the provider.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. About Section -->
+    <section id="about" class="w-full border-t border-outline-variant bg-surface">
+      <div class="max-w-[1240px] mx-auto px-12 py-16">
+        <div class="grid grid-cols-12 gap-12 items-center">
+          <div class="col-span-6">
+            <figure class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQCisoHatG9if84UqRTmccts_49bJI_OEoZZM1rWVTaooSM77hCDtLvdDvuSJAzF69-qmNvdBaZ_Bcg4Y5yO5lkrbqHo_MpMiTXNoOwMGZ-bltu0HFCWMTg8hbkyYKAbKf-uP5zeki0oBKdiDOaJxGUfy7LEg7vZvZl8Q1NLsKDHiB7pepddSITV2FrkXKn8BKpOj3Pn1ny6bo99hPEJJzNciOcul5qzOdCIq40p570MUsqEm4TizMXfBLSw3kA_1r" alt="Linen travel journal, brass compass, and folded map on a warm wooden table" class="w-full h-80 object-cover">
+            </figure>
+          </div>
+          <div class="col-span-6 flex flex-col gap-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">ABOUT TRIPWISE</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Better planning. More meaningful journeys.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              Tripwise was designed to make travel planning easier by bringing destination research, personal preferences, practical itineraries, and budget awareness into one experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Final Call-to-Action Section -->
+    <section class="w-full border-t border-outline-variant bg-primary text-on-primary">
+      <div class="max-w-[1240px] mx-auto px-12 py-16 flex items-center justify-between gap-10">
+        <div class="max-w-2xl flex flex-col gap-3">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary text-balance">
+            Your next journey is waiting.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-primary-container text-pretty">
+            Tell us what you&#39;re dreaming about. We&#39;ll help you turn it into a practical travel plan.
+          </p>
+        </div>
+
+        <a href="/planner#planner-form" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded bg-surface-container-lowest text-on-surface hover:bg-primary-container active:scale-[0.99] transition-colors duration-state-change font-body text-label-lg shrink-0 shadow-sm">
+          <span>Create my trip plan →</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="w-full border-t border-outline-variant bg-surface">
+    <div class="max-w-[1240px] mx-auto px-12 py-10 flex flex-col gap-6">
+      <div class="flex items-start justify-between gap-8">
+        <div class="flex flex-col gap-2 max-w-sm">
+          <a href="/" class="flex items-center gap-2 text-on-surface">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-primary shrink-0">
+              <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.75"></circle>
+              <path d="M14 6.5L17.2 14L14 21.5L10.8 14L14 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+              <circle cx="14" cy="14" r="1.5" fill="currentColor"></circle>
+            </svg>
+            <span class="font-headline text-headline-sm text-on-surface">Tripwise</span>
+          </a>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Thoughtful travel planning, powered by AI and real-world information.
+          </p>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex items-center gap-8">
+          <a href="/#explore" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface">Explore</a>
+          <a href="/#how-it-works" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface">How it works</a>
+          <a href="/#about" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface">About</a>
+          <a href="/planner#planner-form" class="font-body text-label-lg text-primary hover:underline">Plan a trip</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-outline-variant flex items-center justify-between text-body-sm text-on-surface-variant">
+        <span>Travel prices and availability may change. Verify important details before booking.</span>
+        <span>Tripwise</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

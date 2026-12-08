@@ -37,11 +37,62 @@ export interface GenerateItineraryOptions {
   timeoutMs?: number;
 }
 
+function logSafeProviderDiagnostic(err: unknown) {
+  if (APICallError.isInstance(err)) {
+    let errorType: string | undefined;
+    let errorCode: string | undefined;
+    let errorParam: string | undefined;
+    let errorMessage: string | undefined;
+    if (err.responseBody) {
+      try {
+        const parsed = JSON.parse(err.responseBody) as {
+          error?: {
+            type?: string;
+            code?: string;
+            param?: string;
+            message?: string;
+          };
+        };
+        errorType = parsed.error?.type;
+        errorCode = parsed.error?.code;
+        errorParam = parsed.error?.param;
+        errorMessage = parsed.error?.message;
+      } catch {
+        // ignore non-JSON body
+      }
+    }
+    const requestId = err.responseHeaders?.["x-request-id"];
+    console.error(
+      JSON.stringify({
+        event: "openai_upstream_error",
+        statusCode: err.statusCode,
+        errorType,
+        errorCode,
+        errorParam,
+        errorMessage,
+        requestId,
+      }),
+    );
+    return;
+  }
+
+  if (err instanceof Error) {
+    console.error(
+      JSON.stringify({
+        event: "openai_client_error",
+        name: err.name,
+      }),
+    );
+  }
+}
+
 function classifyProviderError(err: unknown): AIGenerationError {
   if (err instanceof AIGenerationError) return err;
   if (err instanceof ServerConfigError) {
     return new AIGenerationError("AI_PROVIDER_ERROR", err.message);
   }
+
+  logSafeProviderDiagnostic(err);
 
   if (APICallError.isInstance(err)) {
     if (err.statusCode === 429) {
